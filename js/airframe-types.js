@@ -149,3 +149,119 @@
 
   show(TYPES[0]);
 })();
+
+// Short quiz: multiple choice, checked all at once. Add a question by adding one entry to QUESTIONS.
+(function () {
+  var QUESTIONS = [
+    {
+      q: "In a truss fuselage, which part carries the load?",
+      options: ["The fabric covering", "The frame of tubes", "The outer paint"],
+      answer: 1,
+      why: "The tubes are pushed or pulled along their length. The covering is only there for shape."
+    },
+    {
+      q: "Which structure relies mainly on its skin to carry the load?",
+      options: ["Truss", "Semi-monocoque", "Monocoque"],
+      answer: 2,
+      why: "A monocoque is a shell, like an eggshell. The skin is the structure."
+    },
+    {
+      q: "What do frames (formers) do in a semi-monocoque fuselage?",
+      options: ["They run along the length to carry bending", "They keep the shape of the fuselage", "They replace the skin"],
+      answer: 1,
+      why: "Frames are ring-shaped parts across the body that hold its shape. Stringers and longerons are the parts that run along its length."
+    },
+    {
+      q: "Why is a pure monocoque less common on aircraft today?",
+      options: ["It needs too many internal parts", "Its skin must be thick, which adds weight", "It has a rough outer shape"],
+      answer: 1,
+      why: "A monocoque has few inside parts and a smooth shape. The trade-off is a thick, heavy skin, and damage to the skin is serious."
+    },
+    {
+      q: "Which structure type does a Boeing 737 use?",
+      options: ["Truss", "Monocoque", "Semi-monocoque"],
+      answer: 2,
+      why: "Most modern airliners, and many light aircraft such as the Cessna 172, use semi-monocoque."
+    }
+  ];
+
+  var form = document.getElementById("quiz-form");
+  var box = document.getElementById("quiz-questions");
+  var result = document.getElementById("quiz-result");
+  var resetButton = document.getElementById("quiz-reset");
+  if (!form || !box || !result || !resetButton) return;
+
+  function build() {
+    QUESTIONS.forEach(function (item, i) {
+      var set = document.createElement("fieldset");
+      var legend = document.createElement("legend");
+      legend.textContent = (i + 1) + ". " + item.q;
+      set.appendChild(legend);
+
+      item.options.forEach(function (text, j) {
+        var label = document.createElement("label");
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + i;
+        input.value = String(j);
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + text));
+        set.appendChild(label);
+      });
+
+      var feedback = document.createElement("p");
+      feedback.className = "quiz-feedback";
+      set.appendChild(feedback);
+      box.appendChild(set);
+    });
+  }
+
+  function chosen(i) {
+    var input = form.querySelector('input[name="q' + i + '"]:checked');
+    return input ? Number(input.value) : -1;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var sets = box.querySelectorAll("fieldset");
+    var score = 0, i, picked, ok, feedback;
+
+    for (i = 0; i < QUESTIONS.length; i++) {
+      if (chosen(i) === -1) {
+        result.textContent = "Please answer every question, then check again.";
+        sets[i].querySelector("input").focus();
+        return;
+      }
+    }
+
+    for (i = 0; i < QUESTIONS.length; i++) {
+      picked = chosen(i);
+      ok = picked === QUESTIONS[i].answer;
+      if (ok) score++;
+      sets[i].className = ok ? "is-correct" : "is-wrong";
+      feedback = sets[i].querySelector(".quiz-feedback");
+      feedback.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = ok ? "Correct. " : "Not quite. The answer is: " + QUESTIONS[i].options[QUESTIONS[i].answer] + ". ";
+      feedback.appendChild(strong);
+      feedback.appendChild(document.createTextNode(QUESTIONS[i].why));
+    }
+
+    result.textContent = "You scored " + score + " out of " + QUESTIONS.length + ". " +
+      (score === QUESTIONS.length ? "Well done!" : "Read the notes above and try again.");
+    resetButton.hidden = false;
+  });
+
+  resetButton.addEventListener("click", function () {
+    form.reset();
+    Array.prototype.forEach.call(box.querySelectorAll("fieldset"), function (set) {
+      set.className = "";
+      set.querySelector(".quiz-feedback").textContent = "";
+    });
+    result.textContent = "";
+    resetButton.hidden = true;
+    box.querySelector("input").focus();
+  });
+
+  build();
+})();

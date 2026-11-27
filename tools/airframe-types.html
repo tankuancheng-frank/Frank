@@ -47,6 +47,19 @@
       <ul id="type-examples"></ul>
     </section>
 
+    <section class="quiz" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Check your understanding</h2>
+      <p class="lead">Five quick questions. Pick one answer for each, then check your answers.</p>
+      <form id="quiz-form" novalidate>
+        <div id="quiz-questions"></div>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="button" id="quiz-reset" hidden>Try again</button>
+        </div>
+      </form>
+      <p id="quiz-result" class="quiz-result" role="status"></p>
+    </section>
+
     <section class="glossary" aria-labelledby="terms-heading">
       <h2 id="terms-heading">Key terms in plain language</h2>
       <dl>
