@@ -18,7 +18,6 @@
     function refresh() {
       var isDark = root.getAttribute("data-theme") === "dark";
       button.textContent = isDark ? "Switch to light theme" : "Switch to dark theme";
-      button.setAttribute("aria-pressed", String(isDark));
     }
 
     button.addEventListener("click", function () {

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airframe Structure Types — Airframe Structures Portal</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="../index.html">Airframe Structures Portal</a>
+    <button id="theme-toggle" type="button">Switch to dark theme</button>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">&larr; Back to all tools</a>
+    <h1>Airframe Structure Types</h1>
+    <p class="lead">The airframe is the body of an aircraft. Pick a fuselage structure type to see how it carries load.</p>
+
+    <div id="type-picker" class="type-picker" role="group" aria-label="Choose a structure type"></div>
+
+    <section id="type-details" class="type-details" aria-live="polite">
+      <h2 id="type-name"></h2>
+      <p id="type-summary" class="lead"></p>
+
+      <figure class="diagram">
+        <div id="type-diagram"></div>
+        <figcaption id="type-caption"></figcaption>
+      </figure>
+
+      <h3>How it carries load</h3>
+      <p id="type-how"></p>
+
+      <div class="columns">
+        <div>
+          <h3>Advantages</h3>
+          <ul id="type-pros"></ul>
+        </div>
+        <div>
+          <h3>Disadvantages</h3>
+          <ul id="type-cons"></ul>
+        </div>
+      </div>
+
+      <h3>Example aircraft</h3>
+      <ul id="type-examples"></ul>
+    </section>
+
+    <section class="glossary" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Key terms in plain language</h2>
+      <dl>
+        <dt>Fuselage</dt><dd>The main body of the aircraft that holds the crew, passengers and cargo.</dd>
+        <dt>Tension / compression</dt><dd>Being pulled apart (tension) or squashed together (compression).</dd>
+        <dt>Shear</dt><dd>A sliding force, like the blades of scissors passing each other.</dd>
+        <dt>Frame (former, bulkhead)</dt><dd>A ring-shaped part across the fuselage that holds its shape.</dd>
+        <dt>Longeron and stringer</dt><dd>Long parts running along the fuselage. Longerons are heavier; stringers are lighter and more numerous.</dd>
+        <dt>Skin</dt><dd>The thin outer covering of the aircraft.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="../js/airframe-types.js"></script>
+</body>
+</html>

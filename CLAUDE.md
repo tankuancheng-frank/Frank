@@ -6,9 +6,10 @@
 
 ## Project Structure
 - `index.html` — portal homepage (tool cards)
-- `tools/` — one page per tool (`tool-1.html` is a placeholder)
+- `tools/` — one page per tool (`airframe-types.html`)
 - `css/styles.css` — shared styles, including light and dark theme colours
 - `js/theme.js` — light/dark toggle, shared by every page
+- `js/airframe-types.js` — logic and content for the Airframe Structure Types tool
 - `assets/` — images and other static files (add when needed)
 
 Update this section as the structure grows.
@@ -35,6 +36,6 @@ A portal for students where visitors try small web tools on Airframe Structure E
 ### Phases
 1. **Phase 1: portal plus first tool.**
    - [x] Portal homepage with theme toggle and a placeholder "Tool 1 — coming soon" card that opens and closes (done)
-   - [ ] Real tool: "Airframe Structure Types" (pick a type, see its details)
+   - [x] Real tool: "Airframe Structure Types" (pick a type, see its details) (done)
 2. **Phase 2: more tools.** Add further small tools, one at a time, using the steps above.
 3. **Phase 3: polish.** Improve the homepage as tools grow (for example, grouping or search), and refine the content.
