@@ -22,3 +22,17 @@ Update this section as the structure grows.
 - Explain technical terms in plain language.
 - Ask before making big changes.
 - Ask rather than guess when something is unclear.
+
+## Feature Plan
+A portal for students where visitors try small web tools on Airframe Structure Engineering.
+
+### Portal structure
+- **Homepage (`index.html`):** short intro plus one card per tool. Each card links to its tool.
+- **Opening a tool:** the visitor clicks a card and lands on that tool's own page in `tools/`.
+- **Getting back:** every tool page has a "Back to all tools" link and a header link to the homepage.
+- **Adding a new tool later:** create a new page in `tools/` (plus its own script in `js/`), then add one card to the homepage. Nothing else changes.
+
+### Phases
+1. **Phase 1: portal plus first tool.** Homepage, theme toggle, and the "Airframe Structure Types" tool (pick a type, see its details).
+2. **Phase 2: more tools.** Add further small tools, one at a time, using the steps above.
+3. **Phase 3: polish.** Improve the homepage as tools grow (for example, grouping or search), and refine the content.
